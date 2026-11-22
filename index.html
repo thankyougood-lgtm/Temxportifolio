@@ -1,147 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Temesgen Melkamu — Software Developer and Full Stack Developer. Projects, about, contact, and resume." />
-    <meta name="theme-color" content="#02040a" />
-    <title>Temesgen Melkamu | Portfolio</title>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Temesgen Melkamu — Software Developer, Full Stack Developer & PWA Specialist. Projects, experience, contact, and resume." />
+<meta name="theme-color" content="#02040a" />
+<title>Temesgen Melkamu | Software Developer &amp; Full Stack Developer</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
+<!-- Fonts: variable Inter (1 file for all weights) + display fallback -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Great+Vibes&display=swap" rel="stylesheet" />
 
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<!-- Critical above-the-fold assets -->
+<link rel="preload" as="image" href="./assets/profile-photo.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="./assets/background.jpg" />
+<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/Z003-Regular.woff2" crossorigin />
 
-    <div class="page-shell">
-      <header class="topbar">
-        <nav class="nav" aria-label="Main navigation">
-          <ul>
-            <li><a href="#top" class="active" aria-current="page" data-nav>Home</a></li>
-            <li><a href="#projects" data-nav>Projects</a></li>
-            <li><a href="#about" data-nav>About Me</a></li>
-            <li><a href="#contact" data-nav>Contact</a></li>
-          </ul>
-        </nav>
+<link rel="stylesheet" href="styles.css" />
+<script src="script.js" defer></script>
+</head>
 
-        <!--
-          PROFILE IS STATIC / OWNER-ONLY.
-          To change it, replace the file: assets/profile-photo.jpg
-        -->
-        <div class="profile" aria-label="Profile picture">
-          <div class="profile-ring">
-            <img
-              src="./assets/profile-photo.jpg"
-              alt="Temesgen Melkamu"
-              width="150"
-              height="150"
-              decoding="async"
-              fetchpriority="high"
-            />
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page-shell">
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#top" class="active" aria-current="page" data-nav>Home</a></li>
+        <li><a href="#projects" data-nav>Projects</a></li>
+        <li><a href="#about" data-nav>About Me</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- PROFILE IS STATIC / OWNER-ONLY. Replace file: assets/profile-photo.jpg -->
+    <div class="profile" aria-label="Profile picture">
+      <div class="profile-ring">
+        <img
+          src="./assets/profile-photo.jpg"
+          alt="Temesgen Melkamu"
+          width="150" height="150"
+          decoding="async" fetchpriority="high"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <!-- TAGLINE: bounce wave -->
+      <p class="bounce-line">
+        <span class="sr-only">I'm</span>
+        <span class="bounce-visual" id="bounceLine" data-text="I'm " aria-hidden="true"></span>
+      </p>
+
+      <!-- BIG NAME: typewriter + parallax -->
+      <h1 class="title-wrap" aria-label="Temesgen Melkamu">
+        <span class="title" id="heroTitle" aria-hidden="true">Temesgen.M</span>
+        <span class="gold-badge" aria-hidden="true"><span class="star">✦</span></span>
+      </h1>
+
+      <!-- ROTATING ROLES -->
+      <p class="role-line">
+        <span class="sr-only">
+          I am a Full Stack Developer, Web Developer, Progressive Web App Developer,
+          Project Team Leader at HUCISA, and Huawei Campus Representative.
+        </span>
+        <span class="role-static" aria-hidden="true">I am a</span>
+        <span class="role-dynamic" id="roleTyped" aria-hidden="true"></span>
+        <span class="role-cursor" aria-hidden="true"></span>
+      </p>
+
+      <!-- FOLDER ASSET -->
+      <div class="asset-stage" aria-label="Frosted glass folder animation">
+        <div class="folder-asset" role="img" aria-label="Frosted glass portfolio folder">
+          <div class="folder-back"><div class="tab"></div></div>
+          <div class="folder-front"><div class="front-edge"></div></div>
+          <div class="paper-stack" aria-hidden="true">
+            <span class="paper p1"></span>
+            <span class="paper p2"></span>
+            <span class="paper p3"></span>
           </div>
+          <div class="folder-glow" aria-hidden="true"></div>
         </div>
-      </header>
+      </div>
+    </section>
 
-      <main id="main">
-        <section class="hero" id="top" aria-label="Introduction">
+    <section class="content-area" id="projects" aria-labelledby="projects-title">
+      <div class="section-header">
+        <p class="section-label">SELECTED WORK</p>
+        <h2 id="projects-title">Projects</h2>
+      </div>
+      <div id="projectsGrid" class="projects-grid" aria-live="polite"></div>
+      <noscript>
+        <p class="info-text">Enable JavaScript to see the interactive project grid.</p>
+      </noscript>
+    </section>
 
-          <!-- BOUNCE LINE: "I'm Temesgen" -->
-           <h3><p class="bounce-line">
-            <span class="sr-only"> I'm </span>
-            <span class="bounce-visual" id="bounceLine" data-text="I'm " aria-hidden="true"></span>
-          </p></h3>
+    <section class="content-area" id="about" aria-labelledby="about-title">
+  <div class="section-header">
+    <p class="section-label">WHO I AM</p>
+    <h2 id="about-title">About Me</h2>
+  </div>
 
-          <!-- BIG NAME: typewriter + parallax -->
-          <h1 class="title-wrap" aria-label="Temesgen">
-            <span class="title" id="heroTitle" aria-hidden="true">Temesgen.M</span>
-            <span class="gold-badge" aria-hidden="true">
-              <span class="star">✦</span>
-            </span>
-          </h1>
+  <div class="info-panel">
+    <p class="info-text">
+      I'm <strong>Temesgen Melkamu</strong> — a Software Developer and Full Stack
+      Developer. I specialize in building fast, responsive web apps and PWAs that
+      solve real problems: from a markbook used daily by teachers at Haramaya
+      University and rural schools, to client websites, restaurant platforms, and
+      hackathon builds.
+    </p>
+    <p class="info-text">
+      I ship client projects <strong>fast</strong> by pairing classic engineering
+      with modern AI-assisted development — Cursor and Antigravity in the editor,
+      terminal agents and Linux CLI for automation, Figma for design, and
+      component libraries like shadcn/ui and Material UI for polished React UIs.
+    </p>
 
-          <!-- ROTATING ROLES: auto-typing -->
-          <p class="role-line">
-            <span class="sr-only">
-              I am a Full Stack Developer, Web Developer,
-              and Progressive Web App (PWA) Developer.
-            </span>
-            <span class="role-static" aria-hidden="true">I am a</span>
-            <span class="role-dynamic" id="roleTyped" aria-hidden="true"></span>
-            <span class="role-cursor" aria-hidden="true"></span>
-          </p>
-
-          <!-- FOLDER ASSET -->
-          <div class="asset-stage" aria-label="Frosted glass folder animation">
-            <div class="folder-asset" role="img" aria-label="Frosted glass portfolio folder">
-              <div class="folder-back"><div class="tab"></div></div>
-              <div class="folder-front"><div class="front-edge"></div></div>
-              <div class="paper-stack" aria-hidden="true">
-                <span class="paper p1"></span>
-                <span class="paper p2"></span>
-                <span class="paper p3"></span>
-              </div>
-              <div class="folder-glow" aria-hidden="true"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="content-area" id="projects" aria-labelledby="projects-title">
-          <div class="section-header">
-            <p class="section-label">SELECTED WORK</p>
-            <h2 id="projects-title">Projects</h2>
-          </div>
-          <div id="projectsGrid" class="projects-grid" aria-live="polite"></div>
-        </section>
-
-        <section class="content-area" id="about" aria-labelledby="about-title">
-          <div class="section-header">
-            <p class="section-label">WHO I AM</p>
-            <h2 id="about-title">About Me</h2>
-          </div>
-          <div class="info-panel">
-            <p class="info-text">
-              I am a passionate Software Developer and Full Stack Developer. I specialize in building fast, responsive web applications and PWAs. I love solving problems and turning complex requirements into clean, user-friendly digital experiences.
-            </p>
-            <h3>My Tech Stack</h3>
-            <div class="project-meta">
-              <span>HTML</span> <span>CSS</span> <span>JavaScript</span>
-              <span>Python</span> <span>Node.js</span> <span>React.js</span>
-              <span>TypeScript</span> <span>Tailwind CSS</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="content-area" id="contact" aria-labelledby="contact-title">
-          <div class="section-header">
-            <p class="section-label">GET IN TOUCH</p>
-            <h2 id="contact-title">Contact &amp; Resume</h2>
-          </div>
-          <div class="contact-grid">
-            <div class="info-panel">
-              <h3>Resume</h3>
-              <p class="info-text">Download my full CV to see my experience and education.</p>
-              <a href="./assets/TemesgenCV.pdf" download class="cv-button">📄 Download My CV</a>
-            </div>
-            <div class="info-panel">
-              <h3>Let's Connect</h3>
-              <p class="info-text">I am currently available for freelance work and open to new opportunities.</p>
-              <a href="mailto:temtysson@gmail.com" class="contact-link">📧 temtysson@gmail.com</a>
-              <a href="https://github.com/thankyougood-lgtm" target="_blank" rel="noopener noreferrer" class="contact-link">💻 github.com/thankyougood-lgtm</a>
-              <a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="contact-link">🔗 linkedin.com/in/yourusername</a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <span class="name">Temesgen Melkamu</span>
-        <span class="year" id="year">2026</span>
-      </footer>
+    <h3>Workflow — How I Build Fast</h3>
+    <div class="roles-grid">
+      <div class="role-card">
+        <p class="role-label">DESIGN → CODE</p>
+        <h4>Figma + shadcn/ui</h4>
+        <p class="role-org">Pixel-accurate design-to-code with production-ready components</p>
+      </div>
+      <div class="role-card">
+        <p class="role-label">AI DEVELOPMENT</p>
+        <h4>Cursor + Antigravity</h4>
+        <p class="role-org">AI pair-programming and terminal agents for rapid delivery</p>
+      </div>
+      <div class="role-card">
+        <p class="role-label">ENVIRONMENT</p>
+        <h4>Linux + Bash CLI</h4>
+        <p class="role-org">Terminal-first automation, scripting, and Linux workflows</p>
+      </div>
+      <div class="role-card">
+        <p class="role-label">UI SYSTEM</p>
+        <h4>React + Tailwind</h4>
+        <p class="role-org">Component-friendly, mobile-first UI/UX with Material UI &amp; shadcn</p>
+      </div>
     </div>
 
-    <script src="script.js"></script>
-  </body>
+    <h3>Leadership &amp; Representation</h3>
+    <div class="roles-grid">
+      <div class="role-card">
+        <p class="role-label">LEADERSHIP</p>
+        <h4>Project Team Leader</h4>
+        <p class="role-org">HUCISA · Haramaya University</p>
+      </div>
+      <div class="role-card">
+        <p class="role-label">REPRESENTATIVE</p>
+        <h4>Huawei Campus Representative</h4>
+        <p class="role-org">Huawei · Haramaya University</p>
+      </div>
+    </div>
+
+    <h3>My Tech Stack</h3>
+    <div class="project-meta">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>TypeScript</span>
+      <span>React.js</span>
+      <span>Tailwind CSS</span>
+      <span>shadcn/ui</span>
+      <span>Material UI</span>
+      <span>Figma</span>
+      <span>Node.js</span>
+      <span>Python</span>
+      <span>PWA</span>
+      <span>Linux</span>
+      <span>Bash / Terminal</span>
+      <span>CLI Tools</span>
+      <span>Cursor AI</span>
+      <span>Antigravity</span>
+      <span>Terminal Agents</span>
+      <span>Git &amp; GitHub</span>
+      <span>Data Analysis</span>
+    </div>
+  </div>
+</section>
+
+    <section class="content-area" id="contact" aria-labelledby="contact-title">
+      <div class="section-header">
+        <p class="section-label">GET IN TOUCH</p>
+        <h2 id="contact-title">Contact &amp; Resume</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="info-panel">
+          <h3>Resume</h3>
+          <p class="info-text">Download my full CV to see my experience, education, and leadership work.</p>
+          <a href="./assets/Temesgen%20melkamuCV.pdf" download="Temesgen Melkamu - CV.pdf" class="cv-button">📄 Download My CV</a>
+        </div>
+        <div class="info-panel">
+          <h3>Let's Connect</h3>
+          <p class="info-text">Available for freelance work, team collaborations, and new opportunities.</p>
+          <a href="mailto:temtysson@gmail.com" class="contact-link">📧 temtysson@gmail.com</a>
+          <a href="https://github.com/thankyougood-lgtm" target="_blank" rel="noopener noreferrer" class="contact-link">💻 github.com/thankyougood-lgtm</a>
+          <a href="https://www.linkedin.com/in/nochete" target="_blank" rel="noopener noreferrer" class="contact-link">🔗 linkedin.com/in/nochete</a>
+          <a href="https://thankyougood-lgtm.github.io/Temxportifolio/" target="_blank" rel="noopener noreferrer" class="contact-link">🌐 thankyougood-lgtm.github.io/Temxportifolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="name">Temesgen Melkamu</span>
+    <span class="year" id="year">2026</span>
+  </footer>
+</div>
+</body>
 </html>

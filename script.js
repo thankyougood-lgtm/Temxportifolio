@@ -2,45 +2,54 @@
   "use strict";
 
   /* ---------- DEBUG HELPERS ---------- */
-  const log   = (...a) => console.log  ("%c[portfolio]", "color:#00f2fe;font-weight:bold", ...a);
-  const warn  = (...a) => console.warn ("%c[portfolio]", "color:#fbbf24;font-weight:bold", ...a);
+  const DEBUG = false; // set true while debugging
+  const log   = DEBUG ? (...a) => console.log  ("%c[portfolio]", "color:#00f2fe;font-weight:bold", ...a) : () => {};
+  const warn  = DEBUG ? (...a) => console.warn ("%c[portfolio]", "color:#fbbf24;font-weight:bold", ...a) : () => {};
   const error = (...a) => console.error("%c[portfolio]", "color:#ef4444;font-weight:bold", ...a);
-
-  log("script loaded");
 
   /* ---------- PROJECT DATA ---------- */
   const projectsData = [
-    {
-      category: "PWA / MOBILE",
-      title: "Notes App",
-      description:
-        "A clean, responsive note-taking application with search, folders, favorites, and trash features. Built for quick productivity.",
-      tags: ["HTML", "CSS", "JS", "Tailwind"],
-      image: "./assets/noteapp.png",
-      liveLink: "https://thankyougood-lgtm.github.io/note-app/",
-      githubLink: "https://github.com/thankyougood-lgtm/note-app",
-    },
-    {
-      category: "DASHBOARD",
-      title: "Super Excel (Markbook)",
-      description:
-        "A powerful, offline-capable markbook and attendance system for teachers. Features easy mark entry, data analysis charts, and Excel exports.",
-      tags: ["React", "TypeScript", "PWA", "Data"],
-      image: "./assets/supperexcle.png",
-      liveLink: "https://markbook.temtysson.workers.dev/",
-      githubLink: "https://github.com/thankyougood-lgtm/markbook",
-    },
-    {
-      category: "WEB APP / PWA",
-      title: "Grade Tracker",
-      description:
-        "A student management interface for teachers. Includes intuitive data entry, quick undo/redo, and a clean mobile-first dashboard.",
-      tags: ["React", "Node.js", "UI/UX"],
-      image: "./assets/markbook-app.png",
-      liveLink: "https://markbook.temtysson.workers.dev/",
-      githubLink: "https://github.com/thankyougood-lgtm/markbook",
-    },
-  ];
+  {
+    category: "PWA / EDUCATION",
+    title: "Super Excel — Teacher Markbook",
+    description:
+      "An offline-capable markbook, attendance tracker, and data-analysis app for teachers. Roster management, quick mark entry, charts, and Excel export — now used by teachers at Haramaya University and rural schools across the countryside, simplifying their daily work.",
+    tags: ["React", "TypeScript", "PWA", "Data Analysis"],
+    image: "./assets/supperexcle.png",
+    liveLink: "https://m-excel.tm2.workers.dev/",
+    githubLink: "https://github.com/thankyougood-lgtm/markbook",
+  },
+  {
+    category: "PWA / PRODUCTIVITY",
+    title: "Notes App",
+    description:
+      "A clean, responsive note-taking PWA with search, folders, favorites, and trash. Built for quick productivity with offline-first storage.",
+    tags: ["HTML", "CSS", "JavaScript", "Tailwind"],
+    image: "./assets/noteapp.png",
+    liveLink: "https://thankyougood-lgtm.github.io/note-app/",
+    githubLink: "https://github.com/thankyougood-lgtm/note-app",
+  },
+  {
+    category: "CLIENT / RESTAURANT",
+    title: "Bek Bare Restaurant",
+    description:
+      "A modern restaurant website built for a real client — menu showcase, gallery, contact and reservation flow, mobile-first design. Delivered fast using an AI-assisted Cursor + Antigravity workflow and shadcn/ui components.",
+    tags: ["React", "Tailwind", "shadcn/ui", "Client"],
+    image: "./assets/bekbare.png",
+    liveLink: "",
+    githubLink: "https://github.com/thankyougood-lgtm",
+  },
+  {
+    category: "HACKATHON / AI",
+    title: "Quick Work App",
+    description:
+      "Built at the Cursor Hackathon — a fast, AI-assisted work management app designed for clarity under time pressure. Real team project, real deadline, real shipping.",
+    tags: ["Cursor AI", "React", "TypeScript", "Team"],
+    image: "./assets/quickwork.png",
+    liveLink: "",
+    githubLink: "https://github.com/thankyougood-lgtm",
+  },
+];
 
   /* ---------- HELPERS ---------- */
   const escapeHtml = (value = "") =>
@@ -65,9 +74,11 @@
       </svg>
     `);
 
+  // Your design intent: animations always play. Keep returning false.
+  // Change to `window.matchMedia("(prefers-reduced-motion: reduce)").matches`
+  // if you ever want to respect the OS-level motion preference here.
   const prefersReducedMotion = () =>
-    typeof window.matchMedia === "function" &&
-    false /* forced ON — animations always play */;
+    typeof window.matchMedia === "function" && false;
 
   function renderProjectLink(url, label, className) {
     const safeUrl = String(url || "").trim();
@@ -115,7 +126,7 @@
   }
 
   /* ==========================================================
-     HERO NAME: TYPEWRITER + PARALLAX  (unchanged behaviour)
+     HERO NAME: TYPEWRITER + PARALLAX
      ========================================================== */
   function initHeroName() {
     const heroTitle = document.getElementById("heroTitle");
@@ -124,15 +135,12 @@
     const fullText = (heroTitle.textContent || "").trim();
     if (!fullText) return warn("initHeroName: #heroTitle is empty");
 
-    log("initHeroName: starting typing effect for:", JSON.stringify(fullText));
-
     const reduced = prefersReducedMotion();
-    if (reduced) log("initHeroName: reduced motion → softer effect, no parallax");
 
-    const typingSpeed  = reduced ? 45 : 380;
-    const typingJitter = reduced ? 15 : 140;
-    const deleteSpeed  = reduced ? 20 : 45;
-    const deleteJitter = reduced ? 8  : 30;
+    const typingSpeed  = reduced ? 45  : 380;
+    const typingJitter = reduced ? 15  : 140;
+    const deleteSpeed  = reduced ? 20  : 45;
+    const deleteJitter = reduced ? 8   : 30;
     const holdDelay    = reduced ? 2200 : 4200;
     const emptyDelay   = reduced ? 400  : 900;
     const introDelay   = reduced ? 100  : 900;
@@ -178,7 +186,6 @@
       (async () => {
         try {
           await sleep(introDelay);
-          log("initHeroName: typewriter loop started");
           while (true) {
             await typeOnce();
             heroTitle.classList.add("is-typed");
@@ -196,38 +203,66 @@
 
       if (reduced) return;
 
-      /* Parallax */
+      /* ---------- Parallax (cached, no per-frame queries) ---------- */
       const hero = document.querySelector(".hero");
       if (!hero) return warn("initHeroName: .hero not found, skipping parallax");
 
       let tx = 0, ty = 0, cx = 0, cy = 0, inside = false, rafId = null;
+      let heroRect = null;
+      let cachedLetters = [];
+
       const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
-      const isTyped = () => heroTitle.classList.contains("is-typed");
-      const clearT = () => heroTitle.querySelectorAll(".letter").forEach((l) => { l.style.transform = ""; });
 
       const animate = () => {
-        if (!isTyped()) { clearT(); rafId = null; return; }
+        if (!heroTitle.classList.contains("is-typed")) {
+          if (cachedLetters.length) {
+            cachedLetters.forEach((l) => { l.style.transform = ""; });
+            cachedLetters = [];
+          }
+          rafId = null;
+          return;
+        }
+        // Cache once per animation burst
+        if (cachedLetters.length === 0) {
+          cachedLetters = Array.from(heroTitle.querySelectorAll(".letter"));
+        }
         cx += (tx - cx) * 0.12;
         cy += (ty - cy) * 0.12;
-        heroTitle.querySelectorAll(".letter").forEach((l, i) => {
+
+        for (let i = 0; i < cachedLetters.length; i++) {
+          const l = cachedLetters[i];
           const d = 3 + (i % 6) * 1.4;
           const x = cx * d * 2.4;
           const y = cy * d * 2.4;
           const r = (i % 2 === 0 ? 1 : -1) * cx * 4;
           l.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${r.toFixed(2)}deg)`;
-        });
+        }
+
         const settled = Math.abs(cx - tx) < 0.001 && Math.abs(cy - ty) < 0.001;
-        if (settled) { if (!inside) clearT(); rafId = null; return; }
+        if (settled) {
+          if (!inside && cachedLetters.length) {
+            cachedLetters.forEach((l) => { l.style.transform = ""; });
+            cachedLetters = [];
+          }
+          rafId = null;
+          return;
+        }
         rafId = requestAnimationFrame(animate);
       };
-      const start = () => { if (rafId === null) rafId = requestAnimationFrame(animate); };
+
+      const start = () => {
+        if (rafId === null) {
+          if (!heroRect) heroRect = hero.getBoundingClientRect();
+          rafId = requestAnimationFrame(animate);
+        }
+      };
 
       hero.addEventListener("pointermove", (e) => {
-        if (!isTyped()) return;
-        const r = hero.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        tx = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
-        ty = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
+        if (!heroTitle.classList.contains("is-typed")) return;
+        if (!heroRect) heroRect = hero.getBoundingClientRect();
+        if (!heroRect.width || !heroRect.height) return;
+        tx = clamp((e.clientX - heroRect.left) / heroRect.width  - 0.5, -0.5, 0.5);
+        ty = clamp((e.clientY - heroRect.top)  / heroRect.height - 0.5, -0.5, 0.5);
         inside = true;
         start();
       }, { passive: true });
@@ -236,6 +271,7 @@
         tx = 0; ty = 0; inside = false; start();
       }, { passive: true });
 
+      window.addEventListener("resize", () => { heroRect = null; }, { passive: true });
     } catch (err) {
       error("initHeroName: unexpected error", err);
       restoreText();
@@ -243,7 +279,7 @@
   }
 
   /* ==========================================================
-     BOUNCE LINE: "I'm Temesgen"
+     BOUNCE LINE
      ========================================================== */
   function initBounceLine() {
     const line = document.getElementById("bounceLine");
@@ -251,8 +287,6 @@
 
     const originalText = (line.dataset.text || line.textContent || "").trim();
     if (!originalText) return warn("initBounceLine: empty text");
-
-    log("initBounceLine: building bounce for", JSON.stringify(originalText));
 
     line.textContent = "";
     let idx = 0;
@@ -280,7 +314,7 @@
   }
 
   /* ==========================================================
-     ROTATING ROLES: "I am a …"  auto-typewriter
+     ROTATING ROLES
      ========================================================== */
   function initRotatingRoles() {
     const target = document.getElementById("roleTyped");
@@ -289,27 +323,24 @@
     const roles = [
       "Full Stack Developer",
       "Web Developer",
-      "Progressive Web App (PWA) Developer",
+      "PWA Developer",
+      "Project Team Leader",
+      "Huawei Representative",
     ];
 
     if (prefersReducedMotion()) {
-      log("initRotatingRoles: reduced motion → static first role");
       target.textContent = roles[0];
       const cursor = document.querySelector(".role-cursor");
       if (cursor) cursor.style.display = "none";
       return;
     }
 
-    const typeDelay  = 85;
-    const typeJitter = 45;
-    const delDelay   = 40;
-    const delJitter  = 20;
+    const typeDelay  = 85,  typeJitter = 45;
+    const delDelay   = 40,  delJitter  = 20;
     const holdTime   = 1600;
     const gapTime    = 450;
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting  = false;
+    let roleIndex = 0, charIndex = 0, deleting = false;
 
     const step = () => {
       const role = roles[roleIndex];
@@ -337,7 +368,6 @@
       }
     };
 
-    log("initRotatingRoles: starting with", roles.length, "roles");
     setTimeout(step, 900);
   }
 
@@ -392,12 +422,12 @@
   }
 
   function boot() {
-    safeInit("projects",       initProjects);
-    safeInit("heroName",       initHeroName);
-    safeInit("bounceLine",     initBounceLine);
-    safeInit("rotatingRoles",  initRotatingRoles);
-    safeInit("activeNav",      initActiveNav);
-    safeInit("year",           updateYear);
+    safeInit("projects",      initProjects);
+    safeInit("heroName",      initHeroName);
+    safeInit("bounceLine",    initBounceLine);
+    safeInit("rotatingRoles", initRotatingRoles);
+    safeInit("activeNav",     initActiveNav);
+    safeInit("year",          updateYear);
   }
 
   if (document.readyState === "loading") {

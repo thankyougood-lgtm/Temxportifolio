@@ -49,31 +49,39 @@ body {
   color: var(--text);
   line-height: 1.5;
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(2, 4, 10, 0.4), rgba(2, 4, 10, 0.75)), url("./assets/background.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed background on a dedicated compositing layer (no scroll repaint) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(2, 4, 10, 0.4), rgba(2, 4, 10, 0.75)),
+    url("./assets/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }
 
 img, svg { display: block; max-width: 100%; }
 button, input { font: inherit; }
 a { color: inherit; }
 ul { margin: 0; padding: 0; list-style: none; }
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, h4, p { margin: 0; }
 
 /* ============================================================
    ACCESSIBILITY UTILITIES
    ============================================================ */
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
@@ -82,8 +90,7 @@ h1, h2, h3, p { margin: 0; }
 
 .skip-link {
   position: fixed;
-  top: 10px;
-  left: 10px;
+  top: 10px; left: 10px;
   z-index: 999;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
@@ -139,13 +146,12 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ============================================================
-   PROFILE (STATIC / OWNER-ONLY)
+   PROFILE
    ============================================================ */
 .profile { flex-shrink: 0; }
 
 .profile-ring {
-  width: 75px;
-  height: 75px;
+  width: 75px; height: 75px;
   padding: 3px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -153,8 +159,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .profile-ring img {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid var(--bg);
@@ -164,13 +169,10 @@ h1, h2, h3, p { margin: 0; }
 /* ============================================================
    HERO
    ============================================================ */
-.hero {
-  padding: clamp(60px, 10vw, 100px) 0;
-  text-align: center;
-}
+.hero { padding: clamp(60px, 10vw, 100px) 0; text-align: center; }
 
 /* ============================================================
-   BOUNCE LINE: "I'm Temesgen"
+   BOUNCE LINE
    ============================================================ */
 .bounce-line {
   display: flex;
@@ -202,16 +204,12 @@ h1, h2, h3, p { margin: 0; }
     0 0 22px rgba(0, 242, 254, 0.25);
   animation: bounceWave 1.6s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.055s);
-  will-change: transform;
 }
 
-.bounce-space {
-  display: inline-block;
-  width: 0.35em;
-}
+.bounce-space { display: inline-block; width: 0.35em; }
 
 /* ============================================================
-   BIG NAME
+   BIG NAME / TITLE
    ============================================================ */
 .title-wrap {
   display: flex;
@@ -232,7 +230,6 @@ h1, h2, h3, p { margin: 0; }
   color: #e6feff;
   text-shadow: 0 0 24px rgba(0, 242, 254, 0.35);
   animation: nameFloat 7s ease-in-out infinite;
-  will-change: transform;
   min-height: 1em;
 }
 
@@ -244,10 +241,11 @@ h1, h2, h3, p { margin: 0; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.35));
-  will-change: transform;
 }
 
-/* Neon blinking cursor used by the name */
+/* Only promote letters to GPU layers when parallax actually runs */
+.title.is-typed .letter { will-change: transform; }
+
 .type-cursor {
   display: inline-block;
   width: 3px;
@@ -266,8 +264,7 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 45px;
-  height: 45px;
+  width: 45px; height: 45px;
   flex-shrink: 0;
   border: 1px solid var(--border-accent);
   border-radius: 50%;
@@ -278,7 +275,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ============================================================
-   ROTATING ROLES: "I am a …"
+   ROTATING ROLES
    ============================================================ */
 .role-line {
   margin: 0 auto clamp(36px, 6vw, 50px);
@@ -329,12 +326,14 @@ h1, h2, h3, p { margin: 0; }
 
 .folder-asset {
   position: relative;
-  width: 220px;
-  height: 160px;
+  width: 220px; height: 160px;
   border: 1px solid rgba(0, 242, 254, 0.4);
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(0, 242, 254, 0.08), rgba(255, 255, 255, 0.02));
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(0, 242, 254, 0.1), 0 0 20px rgba(0, 242, 254, 0.2);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 30px rgba(0, 242, 254, 0.1),
+    0 0 20px rgba(0, 242, 254, 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: folderFloat 6s ease-in-out infinite;
@@ -348,10 +347,8 @@ h1, h2, h3, p { margin: 0; }
 
 .folder-back .tab {
   position: absolute;
-  top: -16px;
-  left: 20px;
-  width: 80px;
-  height: 20px;
+  top: -16px; left: 20px;
+  width: 80px; height: 20px;
   border: 1px solid rgba(0, 242, 254, 0.4);
   border-bottom: none;
   border-radius: 8px 8px 0 0;
@@ -360,25 +357,21 @@ h1, h2, h3, p { margin: 0; }
 
 .paper-stack {
   position: absolute;
-  top: -28px;
-  left: 26px;
-  right: 26px;
-  bottom: 22px;
+  top: -28px; left: 26px; right: 26px; bottom: 22px;
   z-index: 1;
   pointer-events: none;
 }
 
 .paper {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(5px);
 }
 .paper.p1 { transform: rotate(-7deg) translateY(12px); background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); }
-.paper.p2 { transform: rotate(4deg) translateY(6px);  background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); }
+.paper.p2 { transform: rotate(4deg)  translateY(6px);  background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.3); }
 .paper.p3 { background: rgba(0, 242, 254, 0.15); border-color: rgba(0, 242, 254, 0.5); }
 
 .folder-front {
@@ -389,9 +382,7 @@ h1, h2, h3, p { margin: 0; }
 .folder-front::before {
   content: "";
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
+  left: 12px; right: 12px; bottom: 10px;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.5), transparent);
 }
@@ -412,6 +403,9 @@ h1, h2, h3, p { margin: 0; }
   padding: clamp(60px, 8vw, 80px) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   scroll-margin-top: 24px;
+  /* Skip rendering offscreen sections — big paint win */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }
 
 .section-header { margin-bottom: 50px; }
@@ -451,6 +445,7 @@ h1, h2, h3, p { margin: 0; }
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  contain: layout style;
   transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
 }
 
@@ -547,10 +542,57 @@ h1, h2, h3, p { margin: 0; }
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  contain: layout style;
 }
 
 .info-text { margin-bottom: 25px; color: var(--text-muted); font-size: 16px; line-height: 1.8; }
-.info-panel h3 { margin-bottom: 20px; color: #ffffff; font-size: 24px; }
+.info-panel h3 { margin: 30px 0 20px; color: #ffffff; font-size: 24px; }
+.info-panel h3:first-of-type { margin-top: 0; }
+
+/* ============================================================
+   ROLES / EXPERIENCE
+   ============================================================ */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 4px 0 20px;
+}
+
+.role-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 242, 254, 0.04);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.role-card:hover {
+  border-color: var(--border-accent);
+  background: rgba(0, 242, 254, 0.08);
+}
+
+.role-label {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.role-card h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.role-org {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
 
 /* ============================================================
    CONTACT
@@ -567,6 +609,7 @@ h1, h2, h3, p { margin: 0; }
   color: #ffffff;
   font-weight: 500;
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 .contact-link:hover {
@@ -608,12 +651,12 @@ h1, h2, h3, p { margin: 0; }
    ============================================================ */
 @keyframes nameFloat {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50%       { transform: translate3d(0, -6px, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
 }
 
 @keyframes folderFloat {
   0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg); }
-  50%       { transform: translate3d(0, -8px, 0) rotateX(2deg); }
+  50%      { transform: translate3d(0, -8px, 0) rotateX(2deg); }
 }
 
 @keyframes cursorBlink {
@@ -637,8 +680,6 @@ h1, h2, h3, p { margin: 0; }
 }
 
 @media (max-width: 768px) {
-  body { background-attachment: scroll; }
-
   .topbar { flex-wrap: wrap; align-items: flex-start; gap: 15px; padding: 20px 0; }
   .profile { order: 1; margin-left: auto; }
   .profile-ring { width: 60px; height: 60px; }
@@ -659,6 +700,7 @@ h1, h2, h3, p { margin: 0; }
 
   .contact-grid { grid-template-columns: 1fr; }
   .info-panel { padding: 25px; }
+  .info-panel h3 { font-size: 20px; }
 
   .footer { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 }
@@ -673,9 +715,36 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ============================================================
-   REDUCED MOTION
+   TOUCH DEVICES — avoid fixed-background jank when address bar resizes
    ============================================================ */
-@media (prefers-reduced-motion: disable-this-block) /* disabled */ {
+@media (hover: none) and (pointer: coarse) {
+  body::before {
+    /* Fixed is fine on most modern mobile browsers with proper
+       compositing, but fall back to absolute-positioned to stay safe. */
+    position: absolute;
+    min-height: 100%;
+  }
+}
+
+/* ============================================================
+   FEATURE DETECTION — non-blur fallback
+   ============================================================ */
+@supports not ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .project-card,
+  .info-panel {
+    background: rgba(8, 13, 24, 0.85);
+  }
+  .folder-asset {
+    background: linear-gradient(145deg, rgba(0, 242, 254, 0.12), rgba(8, 13, 24, 0.85));
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Respect user preference (accessibility feature, not a removal).
+   Remove this block if you truly want animations on for everyone.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
   *, *::before, *::after {
@@ -684,79 +753,13 @@ h1, h2, h3, p { margin: 0; }
     transition-duration: 0.01ms !important;
   }
 
-  .title, .folder-asset { animation: none !important; }
-  .bounce-letter        { animation: none !important; }
+  .title,
+  .folder-asset,
+  .bounce-letter { animation: none !important; }
 
-  /* keep cursors visible (steady) rather than disappearing */
   .type-cursor,
   .role-cursor {
     animation: none !important;
     opacity: 1 !important;
   }
-}
-
-/* ============ ADDED: bounce + rotating roles ============ */
-.sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-}
-
-/* "I'm Temesgen" — wave bounce */
-.bounce-line {
-  display: flex; justify-content: center; align-items: baseline;
-  flex-wrap: wrap; margin: 0 auto 14px; min-height: 1.6em;
-}
-.bounce-visual {
-  display: inline-flex; flex-wrap: wrap; justify-content: center;
-  align-items: baseline; font-family: var(--font-body);
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 700;
-  letter-spacing: .06em; color: #e6feff;
-}
-.bounce-letter {
-  display: inline-block; color: #e6feff;
-  text-shadow: 0 0 10px rgba(0,242,254,.55), 0 0 22px rgba(0,242,254,.25);
-  animation: bounceWave 1.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * .055s);
-  will-change: transform;
-}
-.bounce-space { display: inline-block; width: .35em; }
-
-/* "I am a [typed role]" */
-.role-line {
-  margin: 0 auto 40px; font-family: var(--font-body);
-  font-size: clamp(1rem, 1.7vw, 1.22rem); font-weight: 500;
-  letter-spacing: .02em; text-align: center;
-  color: var(--text-soft); min-height: 1.7em;
-}
-.role-static {
-  color: var(--accent); font-weight: 700; margin-right: .5em;
-  text-shadow: 0 0 12px rgba(0,242,254,.5);
-}
-.role-dynamic {
-  color: #e6feff; font-weight: 700;
-  text-shadow: 0 0 16px rgba(0,242,254,.55); white-space: pre;
-}
-.role-cursor {
-  display: inline-block; width: 2px; height: 1.05em;
-  margin-left: 3px; background: var(--accent);
-  box-shadow: 0 0 12px rgba(0,242,254,.9);
-  vertical-align: middle; transform: translateY(.08em);
-  animation: cursorBlink 1.05s steps(1, end) infinite;
-}
-
-@keyframes bounceWave {
-  0%, 55%, 100% { transform: translateY(0); }
-  22%           { transform: translateY(-11px); }
-  38%           { transform: translateY(0); }
-  48%           { transform: translateY(-3px); }
-}
-@keyframes cursorBlink {
-  0%, 45%   { opacity: 1; }
-  46%, 100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: disable-this-block) /* disabled */ {
-  .bounce-letter { animation: none !important; }
-  .role-cursor   { animation: none !important; opacity: 1 !important; }
 }
